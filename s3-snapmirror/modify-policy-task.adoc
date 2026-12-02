@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: s3-snapmirror/modify-policy-task.html 
 keywords: modify a mirror policy, snapmirror s3, snapmirror s3 policy, modify snapmirror s3 policy, change snapmirror policy, edit snapmirror policy, 
-summary: 如果要调整RPO和限制值、您可以修改S3 SnapMirror策略。 
+summary: 使用 System Manager 或 CLI 修改 ONTAP SnapMirror S3 策略，以调整恢复点目标和节流值。 
 ---
 = 修改ONTAP SnapMirror S3策略
 :allow-uri-read: 
@@ -11,14 +11,14 @@ summary: 如果要调整RPO和限制值、您可以修改S3 SnapMirror策略。
 
 
 [role="lead"]
-如果要调整RPO和限制值、您可以修改S3 SnapMirror策略。
+修改 SnapMirror S3 策略以更改其恢复点目标（RPO）或其限制（复制吞吐量的上限）。您可以使用 System Manager 或 ONTAP CLI 修改策略。
 
 [role="tabbed-block"]
 ====
 .System Manager
 --
-. 单击*保护>关系*，然后为要修改的关系选择保护策略。
-. 单击 image:icon_kabob.gif["菜单选项图标"] 策略名称旁边的，然后单击*Edit*。
+. 选择 *保护 > 关系*，然后为要修改的关系选择保护策略。
+. 选择策略名称旁边的 image:icon_kabob.gif["菜单选项图标"]，然后选择 *编辑*。
 
 
 --
@@ -29,8 +29,12 @@ summary: 如果要调整RPO和限制值、您可以修改S3 SnapMirror策略。
 
 Parameters
 
-* `-rpo`：指定恢复点目标的时间(以秒为单位)。
-* `-throttle`：指定吞吐量/带宽的上限(以千字节/秒为单位)。
+* `-rpo`：指定恢复点目标的时间（以秒为单位）。
+* `-throttle`：指定使用此策略的每个 SnapMirror S3 关系传输对象数据的平均速率上限（以千字节/秒为单位）。默认值为  `unlimited` （0）。
++
+
+NOTE: SnapMirror S3 传输整个对象。ONTAP 在开始每次对象传输之前会检查节流限制。节流限制不会限制正在传输的对象的传输速率，因此该传输可以使用所有可用带宽。
+
 
 
 ....
