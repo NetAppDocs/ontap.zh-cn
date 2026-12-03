@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: snapmirror-active-sync/prerequisites-reference.html 
 keywords: SM-BC, SMBC, prerequisites, planning, software, hardware, licensing, protocols, network, snapmirror active sync 
-summary: 在规划SnapMirror主动同步解决方案部署时、您应考虑以下几个前提条件。 
+summary: 查看计划 SnapMirror 活动同步部署的硬件、软件、许可、网络和协议先决条件。 
 ---
 = ONTAP SnapMirror主动同步的先决条件
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 在规划SnapMirror主动同步解决方案部署时、您应考虑以�
 
 
 [role="lead"]
-在规划SnapMirror主动同步部署时、请确保满足各种硬件、软件和系统配置要求。
+规划 SnapMirror 活动同步部署时，请确认您满足硬件、软件和系统配置要求。
 
 
 
@@ -22,7 +22,7 @@ summary: 在规划SnapMirror主动同步解决方案部署时、您应考虑以�
 == 硬件
 
 .SAN 支持
-下表概述了支持的NetApp集群配置。
+该表列出了受支持的 NetApp 集群配置。
 
 [cols="25,25,25,25"]
 |===
@@ -51,7 +51,7 @@ A系列、C系列
  a| 
 自动故障转移双工（对称主动/主动），自动故障转移（非对称主动/被动）
  a| 
-* 2（ONTAP 9.9.1 或更高版本
+* 2（ONTAP 9.9.1 或更高版本）
 * 4 （具有对称主动/主动配置的 ONTAP 9.16.1）
 
 
@@ -70,7 +70,7 @@ ASA r2
 
 |===
 .NAS 支持
-下表概述了支持的NetApp集群配置。
+该表列出了受支持的 NetApp 集群配置。
 
 [cols="25,25,25,25"]
 |===
@@ -99,7 +99,7 @@ AFX
 
 |===
 .跨平台复制
-下表概述了集群类型之间的复制功能。
+该表列出了群集类型之间是否支持复制。
 
 [cols="33,33,33"]
 |===
@@ -204,7 +204,7 @@ SnapMirror主动同步不支持以下 NVMe 协议：
 ** 非对称主动/被动配置
 ** 一致性组大小的变化
 +
-使用带有 SnapMirror 活动同步的 NVMe 协议时，不能无中断地扩展或缩小一致性组。使用带有 SnapMirror 活动同步的 NVMe 协议时，一致性组扩展和收缩操作具有中断性。
+将 NVMe 协议与 SnapMirror 活动同步一起使用时，扩展或缩小一致性组会造成中断。
 
 ** 同一一致性组中的 LUN 和命名空间共存。
 
@@ -226,7 +226,7 @@ NFSv3 及更高版本支持无中断故障切换。
 
 
 
-NAS 集群在主集群和辅助集群上需要相同的 IP 地址和协议配置，以实现无中断故障转移。由于可以使用相同的 IP 地址和协议配置 SVM，因此 SnapMirror 活动同步支持 SVM 级别的 NAS 配置；但是，辅助 SVM 保持休眠（未运行），因为 LIF 必须保持关闭状态，直到发生故障转移，以防止与主 SVM 发生 IP 冲突。
+NAS 集群在主集群和辅助集群上需要相同的 IP 地址和协议配置，以实现无中断故障转移。由于可以使用相同的 IP 地址和协议配置 SVM，因此 SnapMirror 活动同步支持 SVM 级别的 NAS 配置。但是，辅助 SVM 仍处于休眠状态（未运行），因为其 LIF 必须保持关闭状态，直到发生故障转移，从而防止与主 SVM 发生 IP 地址冲突。
 
 
 
@@ -262,8 +262,8 @@ SAN 的 SnapMirror 活动同步卷*不*支持 NTFS 安全样式。NAS 的 SnapMi
 [[other-prerequisites]]
 == 其他前提条件
 
-* 在早于 ONTAP 9.15.1 的版本中，读写目标卷（在非对称主动-被动模式下从 DP 转换为读写的卷）不支持 SnapMirror 活动同步关系。在使用读写卷之前，必须通过创建卷级 SnapMirror 关系（异步或同步），然后删除该关系，将其转换为 DP 卷。有关详细信息，请参见 link:convert-active-sync-task.html["将现有SnapMirror关系转换为SnapMirror活动同步"]。
-* 使用SnapMirror主动同步的存储虚拟机无法作为客户端计算机加入 Active Directory。
+* 在早于 ONTAP 9.15.1 的版本中，读/写目标卷（在非对称主动-被动模式下从 DP 转换为读/写的卷）不支持 SnapMirror 活动同步关系。在使用读/写卷之前，必须通过创建卷级 SnapMirror 关系（异步或同步），然后删除该关系，将其转换为 DP 卷。有关详细信息，请参见link:convert-active-sync-task.html["将现有SnapMirror关系转换为SnapMirror活动同步"]。
+* 无法将使用 SAN SnapMirror 活动同步的存储虚拟机作为客户端计算机加入 Active Directory。
 
 
 
